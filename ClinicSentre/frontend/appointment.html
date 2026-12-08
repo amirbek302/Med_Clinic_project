@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Book an Appointment</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="appointment-container">
+    <h1>Запись на приём</h1>
+
+    <form id="appointment-form">
+        <label for="doctor">Выберите врача:</label>
+        <select id="doctor" required>
+            <option value="">Загрузка врачей...</option>
+        </select>
+
+        <label for="reason">Причина обращения:</label>
+        <textarea id="reason" placeholder="Опишите причину обращения" required></textarea>
+
+        <label for="appointment-time">Дата и время:</label>
+        <input type="datetime-local" id="appointment-time" required>
+
+        <button type="submit">Записаться</button>
+    </form>
+
+    <p id="message"></p>
+
+    <hr>
+
+    <h2>Мои записи</h2>
+    <div id="appointments-list"></div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/appointment.js"></script>
+</body>
+</html>
