@@ -36,7 +36,7 @@ loginForm.addEventListener("submit", async function(event) {
 
         message.textContent = "Авторизация успешна!";
 
-        window.location.href = "doctors.html";
+        window.location.href = "profile.html";
     } catch (error) {
         message.textContent = error.message;
     }
