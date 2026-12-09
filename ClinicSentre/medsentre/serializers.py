@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from django.contrib.auth.models import User
-from .models import Doctors, Appointment, ClinicNews
+from .models import Doctors, Appointment, ClinicNews, ClinicAlbum
 from django.utils import timezone
 
 class DoctorsSerializer(serializers.ModelSerializer):
@@ -37,6 +37,11 @@ class AppointmentSerializer(serializers.ModelSerializer):
 class ClinicNewsSerializer(serializers.ModelSerializer):
     class Meta:
         model = ClinicNews
+        fields = '__all__'
+
+class ClinicAlbumSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ClinicAlbum
         fields = '__all__'
 
 class UserSerializer(serializers.ModelSerializer):

@@ -2,8 +2,8 @@ from django.shortcuts import render
 from rest_framework import generics
 
 from django.contrib.auth.models import User
-from .models import Doctors, Appointment, ClinicNews
-from .serializers import DoctorsSerializer, AppointmentSerializer, ClinicNewsSerializer, UserSerializer
+from .models import Doctors, Appointment, ClinicNews, ClinicAlbum
+from .serializers import DoctorsSerializer, AppointmentSerializer, ClinicNewsSerializer, UserSerializer, ClinicAlbumSerializer
 from .permissions import ReadOnly, IsAuthenticatedUser, HasModelPermission
 from .paginators import LargeResultsSetPagination, StandardResultsSetPagination
 
@@ -21,6 +21,11 @@ class ClinicNewsApiView(generics.ListAPIView):
     serializer_class = ClinicNewsSerializer
     permission_classes = (ReadOnly,)
     pagination_class = LargeResultsSetPagination
+
+class ClinicAlbumApiView(generics.ListAPIView):
+    queryset = ClinicAlbum.objects.all()
+    serializer_class = ClinicAlbumSerializer
+    permission_classes = (ReadOnly,)
 
 # ------------ 1st  get ---------------#
 
@@ -84,6 +89,21 @@ class ClinicNewsUpdateApiView(generics.UpdateAPIView):
 class ClinicNewsDeleteApiView(generics.DestroyAPIView):
     queryset = ClinicNews.objects.all()
     serializer_class = ClinicNewsSerializer
+    permission_classes = (HasModelPermission,)
+
+class ClinicAlbumCreateApiView(generics.CreateAPIView):
+    queryset = ClinicAlbum.objects.all()
+    serializer_class = ClinicAlbumSerializer
+    permission_classes = (HasModelPermission,)
+
+class ClinicAlbumUpdateApiView(generics.UpdateAPIView):
+    queryset = ClinicAlbum.objects.all()
+    serializer_class = ClinicAlbumSerializer
+    permission_classes = (HasModelPermission,)
+
+class ClinicAlbumDeleteApiView(generics.DestroyAPIView):
+    queryset = ClinicAlbum.objects.all()
+    serializer_class = ClinicAlbumSerializer
     permission_classes = (HasModelPermission,)
 
 # ----------------------------------

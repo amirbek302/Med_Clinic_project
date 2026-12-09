@@ -1,6 +1,7 @@
 const homeDoctors = document.getElementById("home-doctors");
 const homeNews = document.getElementById("home-news");
 
+const homeAlbums = document.getElementById("home-albums");
 
 async function loadHomeDoctors() {
     try {
@@ -89,6 +90,50 @@ async function loadHomeNews() {
     }
 }
 
+// Load Albums
+async function loadHomeAlbums() {
+    try {
+        const response = await fetch(`${API_URL}/api/v1/albums/`);
+
+        if (!response.ok) {
+            throw new Error("Не удалось загрузить фотографии");
+        }
+
+        const data = await response.json();
+        const albums = Array.isArray(data) ? data : data.results;
+
+        homeAlbums.innerHTML = "";
+
+        if (!albums || albums.length === 0) {
+            homeAlbums.textContent = "Пока фотографий нет.";
+            return;
+        }
+
+        albums.slice(0, 3).forEach(item => {
+            const card = document.createElement("div");
+            card.classList.add("home-card");
+
+            const title = document.createElement("h3");
+            title.textContent = item.title;
+
+            const description = document.createElement("p");
+            description.textContent = item.description;
+
+            const image = document.createElement("img");
+            image.src = item.image;
+            image.alt = item.title;
+
+            card.append(image, title, description);
+
+            homeAlbums.appendChild(card);
+        });
+
+    } catch (error) {
+        homeAlbums.textContent = error.message;
+    }
+}
+
 
 loadHomeDoctors();
 loadHomeNews();
+loadHomeAlbums()

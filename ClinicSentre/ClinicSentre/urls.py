@@ -28,6 +28,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/v1/news/', medsentere_views.ClinicNewsApiView.as_view()),
     path('api/v1/doctors/', medsentere_views.DoctorsApiView.as_view()),
+    path('api/v1/albums/', medsentere_views.ClinicAlbumApiView.as_view()),
 
     path('api/v2/appointment/', medsentere_views.AppointmentsApiView.as_view()),
     path('api/v2/appointment/create/', medsentere_views.AppointmentCreateApiView.as_view()),
@@ -43,6 +44,10 @@ urlpatterns = [
     path('api/v3/news/create/', medsentere_views.ClinicNewsCreateApiView.as_view()),
     path('api/v3/news/update/<int:pk>/', medsentere_views.ClinicNewsUpdateApiView.as_view()),
     path('api/v3/news/delete/<int:pk>/', medsentere_views.ClinicNewsDeleteApiView.as_view()),
+
+    path('api/v3/albums/create/', medsentere_views.ClinicAlbumCreateApiView.as_view()),
+    path('api/v3/albums/update/<int:pk>/', medsentere_views.ClinicAlbumUpdateApiView.as_view()),
+    path('api/v3/albums/delete/<int:pk>/', medsentere_views.ClinicAlbumDeleteApiView.as_view()),
 
     path('api/v4/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/v4/token/refresh/', TokenRefreshView.as_view(), name='token_refresh')

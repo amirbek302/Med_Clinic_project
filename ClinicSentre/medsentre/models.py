@@ -44,3 +44,13 @@ class ClinicNews(models.Model):
 
     def __str__(self):
         return str(self.news_title)
+
+
+class ClinicAlbum(models.Model):
+    title = models.CharField(max_length=100)
+    description = models.TextField(blank=True)
+    image = models.ImageField(upload_to='clinic_album/')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title

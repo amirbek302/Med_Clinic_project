@@ -1,10 +1,25 @@
 from django.contrib import admin
-from .models import Doctors, Appointment, ClinicNews
+from .models import Doctors, Appointment, ClinicNews, ClinicAlbum
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.admin import UserAdmin
 
 User = get_user_model()
+
+class DoctorAppointmentInline(admin.TabularInline):
+    model = Appointment
+    extra = 0
+
+    fields = (
+        'user',
+        'time_for_booking',
+        'reason_for_booking',
+        'status_for_booking',
+        'user_rating',
+    )
+
+    readonly_fields = fields
+    can_delete = False
 
 
 @admin.register(Doctors)
@@ -18,6 +33,8 @@ class DoctorsAdmin(admin.ModelAdmin):
     )
 
     search_fields = ('doctor_name', 'doctor_profession')
+
+    inlines = [DoctorAppointmentInline]
 
 
 @admin.register(Appointment)
@@ -54,9 +71,30 @@ class ClinicNewsAdmin(admin.ModelAdmin):
     list_filter = ('publication_date',)
 
 
+@admin.register(ClinicAlbum)
+class ClinicAlbumAdmin(admin.ModelAdmin):
+    list_display = ('id', 'title', 'created_at')
+    search_fields = ('title', 'description')
+    list_filter = ('created_at',)
+
+
+
 
 admin.site.unregister(User)
 
+
+class AppointmentInline(admin.TabularInline):
+    model = Appointment
+    extra = 0
+    fields = (
+        'user_doctor',
+        'time_for_booking',
+        'reason_for_booking',
+        'status_for_booking',
+        'user_rating',
+    )
+    readonly_fields = fields
+    can_delete = False
 
 @admin.register(User)
 class PatientsAdmin(UserAdmin):
@@ -70,5 +108,6 @@ class PatientsAdmin(UserAdmin):
     )
 
     search_fields = ('username', 'email')
-
     list_filter = ('is_active', 'is_staff', 'is_superuser')
+
+    inlines = [AppointmentInline]
