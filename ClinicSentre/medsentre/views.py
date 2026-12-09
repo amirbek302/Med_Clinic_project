@@ -5,6 +5,7 @@ from django.contrib.auth.models import User
 from .models import Doctors, Appointment, ClinicNews
 from .serializers import DoctorsSerializer, AppointmentSerializer, ClinicNewsSerializer, UserSerializer
 from .permissions import ReadOnly, IsAuthenticatedUser, HasModelPermission
+from .paginators import LargeResultsSetPagination, StandardResultsSetPagination
 
 # Create your views here.
 
@@ -13,11 +14,13 @@ class DoctorsApiView(generics.ListAPIView):
     queryset = Doctors.objects.all()
     serializer_class = DoctorsSerializer
     permission_classes = (ReadOnly,)
+    pagination_class = LargeResultsSetPagination
 
 class ClinicNewsApiView(generics.ListAPIView):
     queryset = ClinicNews.objects.all()
     serializer_class = ClinicNewsSerializer
     permission_classes = (ReadOnly,)
+    pagination_class = LargeResultsSetPagination
 
 # ------------ 1st  get ---------------#
 
@@ -25,9 +28,13 @@ class ClinicNewsApiView(generics.ListAPIView):
 class AppointmentsApiView(generics.ListAPIView):
     serializer_class = AppointmentSerializer
     permission_classes = (IsAuthenticatedUser,)
+    pagination_class = LargeResultsSetPagination
 
     def get_queryset(self):
-        if self.request.user.has_perm('medsentre.view_appointment'):
+        if self.request.user.is_superuser:
+            return Appointment.objects.all()
+
+        if self.request.user.groups.filter(name='Clinic Manager').exists():
             return Appointment.objects.all()
 
         return Appointment.objects.filter(user=self.request.user)

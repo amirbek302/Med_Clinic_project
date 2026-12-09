@@ -23,6 +23,17 @@ class AppointmentSerializer(serializers.ModelSerializer):
 
         return value
 
+    def validate_user_rating(self, value):
+        if value is not None:
+            appointment = self.instance
+
+            if appointment and appointment.status_for_booking != 'Completed':
+                raise serializers.ValidationError(
+                    "Оценить можно только завершённую запись."
+                )
+
+        return value
+
 class ClinicNewsSerializer(serializers.ModelSerializer):
     class Meta:
         model = ClinicNews

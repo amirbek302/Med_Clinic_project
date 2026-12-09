@@ -73,5 +73,19 @@ async function getDoctors() {
         throw new Error("Ошибка получения врачей");
     }
 
+    // return await response.json();
+    const data = await response.json();
+
+    return Array.isArray(data) ? data : data.results;
+}
+
+
+async function getDoctorsPage(page = 1) {
+    const response = await fetch(`${API_URL}/api/v1/doctors/?page=${page}`);
+
+    if (!response.ok) {
+        throw new Error("Ошибка получения врачей");
+    }
+
     return await response.json();
 }
