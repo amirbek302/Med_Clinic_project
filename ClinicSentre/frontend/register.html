@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Clinic - Register</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<div id="navbar-container"></div>
+
+<div class="login-container">
+    <h1>Create Account</h1>
+    <p>Register your patient account</p>
+
+    <form id="register-form">
+        <input type="text" id="username" placeholder="Username" required>
+        <input type="email" id="email" placeholder="Email" required>
+
+        <div class="password-box">
+            <input type="password" id="password" placeholder="Password" required>
+            <span onclick="togglePassword('password', this)">
+                <i class="fa-regular fa-eye-slash"></i>
+            </span>
+        </div>
+
+        <div class="password-box">
+            <input type="password" id="confirm-password" placeholder="Confirm Password" required>
+            <span onclick="togglePassword('confirm-password', this)">
+                <i class="fa-regular fa-eye-slash"></i>
+            </span>
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p id="message"></p>
+
+    <p>
+        Already have an account?
+        <a href="login.html">Login</a>
+    </p>
+</div>
+
+<script src="js/register.js"></script>
+<script src="js/navbar.js"></script>
+
+</body>
+</html>

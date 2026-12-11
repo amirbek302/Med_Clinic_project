@@ -2,8 +2,10 @@ from django.shortcuts import render
 from rest_framework import generics
 
 from django.contrib.auth.models import User
+from rest_framework.permissions import AllowAny
+
 from .models import Doctors, Appointment, ClinicNews, ClinicAlbum
-from .serializers import DoctorsSerializer, AppointmentSerializer, ClinicNewsSerializer, UserSerializer, ClinicAlbumSerializer
+from .serializers import DoctorsSerializer, AppointmentSerializer, ClinicNewsSerializer, UserSerializer, ClinicAlbumSerializer, UserRegistrationSerializer
 from .permissions import ReadOnly, IsAuthenticatedUser, HasModelPermission
 from .paginators import LargeResultsSetPagination, StandardResultsSetPagination
 
@@ -26,6 +28,11 @@ class ClinicAlbumApiView(generics.ListAPIView):
     queryset = ClinicAlbum.objects.all()
     serializer_class = ClinicAlbumSerializer
     permission_classes = (ReadOnly,)
+
+class UserRegistrationApiView(generics.CreateAPIView):
+    queryset = User.objects.all()
+    serializer_class = UserRegistrationSerializer
+    permission_classes = (AllowAny,)
 
 # ------------ 1st  get ---------------#
 

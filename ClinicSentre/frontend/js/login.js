@@ -42,7 +42,15 @@ loginForm.addEventListener("submit", async function(event) {
 });
 
 
+function togglePassword(id, icon) {
+    const password = document.getElementById(id);
 
+    password.type = password.type === "password" ? "text" : "password";
+
+    icon.innerHTML = password.type === "password"
+        ? '<i class="fa-regular fa-eye-slash"></i>'
+        : '<i class="fa-regular fa-eye"></i>';
+}
 
 // const token = sessionStorage.getItem("access");
 //

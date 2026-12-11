@@ -18,9 +18,11 @@ async function loadNavbar() {
 
         const profileLink = document.getElementById("profile-link");
         const loginLink = document.getElementById("login-link");
+        const registerLink = document.getElementById("register-link");
 
         if (access) {
             loginLink.style.display = "none";
+            registerLink.style.display = "none";
         } else {
             profileLink.style.display = "none";
         }

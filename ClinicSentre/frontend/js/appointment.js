@@ -138,14 +138,15 @@ async function loadAppointments(page = 1) {
 
                 ratingSelect.innerHTML = `
                     <option value="">Выберите оценку</option>
-                    <option value="1">1 звезда</option>
-                    <option value="2">2 звезды</option>
-                    <option value="3">3 звезды</option>
-                    <option value="4">4 звезды</option>
-                    <option value="5">5 звёзд</option>
+                    <option value="1">⭐ звезда</option>
+                    <option value="2">⭐⭐ звезды</option>
+                    <option value="3">⭐⭐⭐ звезды</option>
+                    <option value="4">⭐⭐⭐⭐ звезды</option>
+                    <option value="5">⭐⭐⭐⭐⭐ звёзды</option>
                 `;
 
                 const ratingButton = document.createElement("button");
+                ratingButton.classList.add("rating-btn");
                 ratingButton.textContent = "Оценить";
 
                 ratingButton.addEventListener("click", async function() {
@@ -187,6 +188,7 @@ async function loadAppointments(page = 1) {
             }
 
             const deleteButton = document.createElement("button");
+            deleteButton.classList.add("delete-btn");
             deleteButton.textContent = "Удалить запись";
 
             deleteButton.addEventListener("click", async function() {

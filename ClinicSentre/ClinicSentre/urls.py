@@ -29,6 +29,7 @@ urlpatterns = [
     path('api/v1/news/', medsentere_views.ClinicNewsApiView.as_view()),
     path('api/v1/doctors/', medsentere_views.DoctorsApiView.as_view()),
     path('api/v1/albums/', medsentere_views.ClinicAlbumApiView.as_view()),
+    path('api/v1/register/', medsentere_views.UserRegistrationApiView.as_view()),
 
     path('api/v2/appointment/', medsentere_views.AppointmentsApiView.as_view()),
     path('api/v2/appointment/create/', medsentere_views.AppointmentCreateApiView.as_view()),

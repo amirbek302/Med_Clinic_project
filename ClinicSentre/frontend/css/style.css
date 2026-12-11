@@ -261,7 +261,7 @@ body {
 }
 
 
-/* -------------- login ---------------*/
+/* -------------- login/register ---------------*/
 .login-container {
     width: 100%;
     max-width: 420px;
@@ -285,12 +285,14 @@ body {
     font-size: 15px;
 }
 
+#register-form,
 #login-form {
     display: flex;
     flex-direction: column;
     gap: 18px;
 }
 
+#register-form input,
 #login-form input {
     width: 100%;
     padding: 14px 16px;
@@ -302,11 +304,13 @@ body {
     box-sizing: border-box;
 }
 
+#register-form input:focus,
 #login-form input:focus {
     border-color: #2878c7;
     box-shadow: 0 0 5px rgba(40, 120, 199, 0.2);
 }
 
+#register-form button,
 #login-form button {
     padding: 14px;
     background: #2878c7;
@@ -319,6 +323,7 @@ body {
     transition: 0.3s;
 }
 
+#register-form button:hover,
 #login-form button:hover {
     background: #1c5f9e;
     transform: translateY(-2px);
@@ -343,7 +348,28 @@ body {
     }
 }
 
-/* -------------- login ---------------*/
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    width: 100%;
+    padding-right: 45px;
+    box-sizing: border-box;
+}
+
+.password-box span {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #607080;
+    font-size: 20px;
+}
+
+/* -------------- login/register ---------------*/
 /* --------------------------------------------- */
 .appointment-container {
     max-width: 650px;
@@ -391,10 +417,65 @@ body {
 }
 
 .appointment-card {
-    padding: 15px;
+    padding: 20px;
     margin: 15px 0;
-    border: 1px solid #ddd;
+    border: 1px solid #dce3eb;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.appointment-card p {
+    margin: 10px 0;
+    color: #455468;
+    font-size: 15px;
+}
+
+/* Оценка */
+.appointment-card select {
+    padding: 8px 12px;
+    margin: 8px 0;
+    border: 1px solid #cbd5e1;
     border-radius: 8px;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+}
+
+.appointment-card select:focus {
+    border-color: #2878c7;
+}
+
+/* Общие кнопки */
+.appointment-card button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.appointment-card .rating-btn {
+    background: #2878c7;
+    color: white;
+}
+
+.appointment-card .rating-btn:hover {
+    background: #1d5fa3;
+}
+
+.appointment-card .delete-btn {
+    background: #dc3545;
+    color: white;
+    margin-left: 8px;
+}
+
+.appointment-card .delete-btn:hover {
+    background: #b02a37;
 }
 
 
