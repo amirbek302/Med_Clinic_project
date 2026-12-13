@@ -35,6 +35,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'jazzmin',
     # imports
     'rest_framework',
     'corsheaders',
@@ -140,6 +141,27 @@ MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
+}
+
+
+
+JAZZMIN_SETTINGS = {
+    "site_title": "MedCenter Admin",
+    "site_header": "MedCenter",
+    "site_brand": "MedCenter",
+    "welcome_sign": "Welcome to MedCenter",
+    "show_ui_builder": True,
+    "show_sidebar": True,
+    "navigation_expanded": True,
+}
+
+JAZZMIN_UI_TWEAKS = {
+    "theme": "flatly",
+    "dark_mode_theme": "darkly",
+    "navbar_small_text": False,
+    "sidebar_nav_small_text": False,
+    "sidebar_nav_compact_style": False,
+    "sidebar_nav_legacy_style": False,
 }
 
 
