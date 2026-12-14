@@ -22,8 +22,7 @@ if (!sessionStorage.getItem("access")) {
 //
 async function loadDoctors() {
     try {
-        const data = await getDoctors();
-        const doctors = Array.isArray(data) ? data : data.results;
+        const doctors = await getAllDoctors();
 
         doctorSelect.innerHTML = '<option value="">Выберите врача</option>';
 

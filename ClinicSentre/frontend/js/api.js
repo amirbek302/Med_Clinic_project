@@ -89,3 +89,26 @@ async function getDoctorsPage(page = 1) {
 
     return await response.json();
 }
+
+async function getAllDoctors() {
+
+    let page = 1;
+    let allDoctors = [];
+
+    while (true) {
+
+        const data = await getDoctorsPage(page);
+
+        const doctors = Array.isArray(data) ? data : data.results;
+
+        allDoctors = allDoctors.concat(doctors);
+
+        if (Array.isArray(data) || !data.next) {
+            break;
+        }
+
+        page++;
+    }
+
+    return allDoctors;
+}
