@@ -37,13 +37,13 @@ A web-based clinic management system built with Django REST Framework and JavaSc
 ## Screenshots
 
 ### Admin Panel
-![MedCenter Admin](screen/admin.png)
+![MedCenter Admin](screen/Admin.png)
 
 ### Doctors Page
-![Doctors](screen/doctors.png)
+![Doctors](screen/Doctors.png)
 
 ### Appointment Page
-![Appointments](screen/appointment.png)
+![Appointments](screen/Appointment.png)
 
 ## Technologies Used
 
