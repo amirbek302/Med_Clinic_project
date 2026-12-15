@@ -18,6 +18,9 @@ from django.contrib import admin
 from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
 from medsentre import views as medsentere_views
 
@@ -25,7 +28,7 @@ from rest_framework_simplejwt.views import (TokenObtainPairView,
                                             TokenRefreshView)
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path(f'{os.getenv("ADMIN_URL")}/', admin.site.urls),
     path('api/v1/news/', medsentere_views.ClinicNewsApiView.as_view()),
     path('api/v1/doctors/', medsentere_views.DoctorsApiView.as_view()),
     path('api/v1/albums/', medsentere_views.ClinicAlbumApiView.as_view()),
